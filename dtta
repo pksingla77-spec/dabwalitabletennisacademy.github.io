@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabwali Table Tennis Academy (DTTA)</title>
+    <style>
+        /* --- PREMIUM COLOR PALETTE & VARIABLES --- */
+        :root {
+            --bg-main: #0A0A0A;       /* Jet Black */
+            --bg-secondary: #1A1A1A;  /* Dark Charcoal Grey */
+            --primary: #5B2C83;       /* Royal Purple */
+            --accent: #F4C430;        /* Championship Gold */
+            --text-light: #FFFFFF;    /* Crisp White */
+            --text-muted: #B3B3B3;    /* Muted Grey */
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* --- BUTTON STYLES --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            background-color: #e0b324;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(244, 196, 48, 0.2);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-light);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(91, 44, 131, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.85)), url('3.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        #hero p {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 40px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* --- ABOUT US SECTION --- */
+        #about {
+            background-color: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 6px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        /* --- STATS COUNTER --- */
+        #stats {
+            background: linear-gradient(rgba(91, 44, 131, 0.9), rgba(91, 44, 131, 0.9)), url('8.jpeg') no-repeat center center/cover;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 3.5rem;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* --- PROGRAMMES & FEES --- */
+        #programmes {
+            background-color: var(--bg-secondary);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: var(--bg-main);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 18px 24px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        tr {
+            border-bottom: 1px solid #262626;
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: rgba(91, 44, 131, 0.1);
+        }
+
+        .fee-highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- PHOTO GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            border: 1px solid #262626;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* --- ADMISSION FORM --- */
+        #admission {
+            background-color: var(--bg-secondary);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--bg-main);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(91, 44, 131, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-secondary);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        footer {
+            background-color: #050505;
+            padding: 60px 10% 20px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .footer-info p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav { display: none; } /* Add burger menu logic as required */
+            #hero h1 { font-size: 2.5rem; }
+            #about { flex-direction: column; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/918563010006" class="whatsapp-float" target="_blank">🏓</a>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <a href="#" class="logo">DTTA<span>.</span></a>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#programmes">Programmes</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#admission">Admission</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- 1️⃣ HERO SECTION -->
+    <section id="hero">
+        <h1>TRAIN HARD.<br>PLAY SMART.<br>BECOME A CHAMPION.</h1>
+        <p>Dabwali Table Tennis Academy</p>
+        <div>
+            <a href="#admission" class="btn btn-gold">Join Now</a>
+            <a href="#contact" class="btn btn-outline">Book a Trial</a>
+        </div>
+    </section>
+
+    <!-- 2️⃣ ABOUT US SECTION -->
+    <section id="about">
+        <div class="about-content">
+            <h2 class="section-title" style="text-align: left;">Who <span>We Are</span></h2>
+            <p>Dabwali Table Tennis Academy (DTTA) is committed to developing future champions through professional coaching, discipline, dedication, and modern training techniques.</p>
+            <p>We nurture potential raw talents and scale them up to dominate competitive environments while prioritizing robust foundational mastery.</p>
+        </div>
+        <div class="about-image">
+            <img src="7.jpeg" alt="Academy Infrastructure & Training Hall">
+        </div>
+    </section>
+
+    <!-- 3️⃣ WHY CHOOSE US SECTION -->
+    <section id="why-us">
+        <h2 class="section-title">Why Choose <span>DTTA?</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Certified Coaching</h3>
+                <p>Learn directly under structured professional supervision.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏓</div>
+                <h3>Pro Equipment</h3>
+                <p>Train with international-standard tables and accessories.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥇</div>
+                <h3>Tournament Exposure</h3>
+                <p>Direct platform pathways for State & National tournaments.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Performance Tracking</h3>
+                <p>Consistent feedback metrics to hone real-time skill loops.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ ACADEMY STATISTICS -->
+    <section id="stats">
+        <div class="stat-item">
+            <h2>100+</h2>
+            <p>Students Trained</p>
+        </div>
+        <div class="stat-item">
+            <h2>50+</h2>
+            <p>Tournament Medals</p>
+        </div>
+        <div class="stat-item">
+            <h2>10+</h2>
+            <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+            <h2>Regular</h2>
+            <p>Competitions</p>
+        </div>
+    </section>
+
+    <!-- 5️⃣ PROGRAMMES & FEES -->
+    <section id="programmes">
+        <h2 class="section-title">Programmes & <span>Investment</span></h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Programme Name</th>
+                        <th>Duration / Access</th>
+                        <th>Fee Tier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Student Coaching</strong></td>
+                        <td>Regular Batches</td>
+                        <td class="fee-highlight">₹2,500 / Month</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Advanced Coaching</strong></td>
+                        <td>High-intensity Tournament Prep</td>
+                        <td class="fee-highlight">₹7,000 / 3 Months</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Casual Session</strong></td>
+                        <td>Per Hour Table Reservation</td>
+                        <td class="fee-highlight">₹100 / Hour</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Membership</strong></td>
+                        <td>Standard Access Pass</td>
+                        <td class="fee-highlight">₹2,500 / Month</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium Membership</strong></td>
+                        <td>Priority Arena Perks</td>
+                        <td class="fee-highlight">₹5,000 / Month</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yearly Membership</strong></td>
+                        <td>Full Calendar Commitment (Best Value)</td>
+                        <td class="fee-highlight">₹22,000 / Year</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6️⃣ VISUAL GALLERY SECTION -->
+    <section id="gallery">
+        <h2 class="section-title">Our <span>Champions & Facility</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="1.jpg" alt="Junior Award Winners with Coach">
+                <div class="gallery-overlay"><h4>Rising Champions</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="2.jpeg" alt="Academy Achievements Mosaic">
+                <div class="gallery-overlay"><h4>The Wall of Fame</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="4.jpg" alt="Coach Awarding Female Student">
+                <div class="gallery-overlay"><h4>Elite Presentation</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="5.jpeg" alt="Student Serving During Match">
+                <div class="gallery-overlay"><h4>Matchplay High-Ball Serve</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="6.jpeg" alt="Tournament Award Event Winners">
+                <div class="gallery-overlay"><h4>Podium Finish Ceremony</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="8.jpeg" alt="Wide Angle Academy View">
+                <div class="gallery-overlay"><h4>Our Arena Hall</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="9.jpeg" alt="World Table Tennis Day Certificates">
+                <div class="gallery-overlay"><h4>World Table Tennis Day Cohort</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="10.jpg" alt="Athlete with Official Plaque">
+                <div class="gallery-overlay"><h4>Individual Merit Recognition</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ ONLINE ADMISSION FORM -->
+    <section id="admission">
+        <h2 class="section-title">Online <span>Admission Form</span></h2>
+        <div class="form-container">
+            <form action="#">
+                <div class="form-group">
+                    <label for="name">Student Full Name</label>
+                    <input type="text" id="name" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" required placeholder="Enter age">
+                </div>
+                <div class="form-group">
+                    <label for="school">School / College</label>
+                    <input type="text" id="school" required placeholder="Enter institution name">
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" required placeholder="Enter active contact number">
+                </div>
+                <div class="form-group">
+                    <label for="parent">Parent / Guardian Name</label>
+                    <input type="text" id="parent" required placeholder="Enter parent's name">
+                </div>
+                <div class="form-group">
+                    <label for="batch">Preferred Batch</label>
+                    <select id="batch">
+                        <option>Morning Session</option>
+                        <option>Evening Session</option>
+                        <option>Weekend Advanced Track</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="msg">Message / Experience Info</label>
+                    <textarea id="msg" rows="4" placeholder="Any previous playing experience..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; border: none;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 9️⃣ FOOTER & CONTACT SECTION -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3>Dabwali Table Tennis Academy</h3>
+                <p style="font-style: italic; margin-bottom: 20px;">"Where Champions Are Made."</p>
+                <p>📍 Opp. Railway Station, Vaid Market, Mandi Dabwali, Haryana, India</p>
+            </div>
+            <div class="footer-info">
+                <h3>Get In Touch</h3>
+                <p>📞 Phone: +91 85630 10006</p>
+                <p>📧 Email: dabwalitabletennisacademy@gmail.com</p>
+            </div>
+            <div class="footer-info">
+                <h3>Follow Our Progress</h3>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dabwali Table Tennis Academy (DTTA). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
